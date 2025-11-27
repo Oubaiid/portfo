@@ -1,0 +1,398 @@
+/* Variables modernisées : Thème Gris Profond / Tech (Dark Mode Non-Noir) */
+:root {
+    --primary-color: #00bcd4;      /* Cyan Vif (Aqua) pour l'accentuation */
+    --secondary-color: #0097a7;    /* Bleu-Vert plus foncé */
+    --accent-color: #ff5722;       /* Orange pour les détails (CTA, icônes) */
+    --background-dark: #1e1e1e;    /* Gris Profond (remplace le noir pur) */
+    --background-light: #2c2c2c;   /* Gris légèrement plus clair pour les sections alternées */
+    --background-alt: #383838;     /* Gris moyen pour les cartes */
+    --text-dark: #e0e0e0;          /* Texte clair sur fond foncé */
+    --text-light: #ffffff;
+    --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); 
+    --transition-time: 0.4s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    color: var(--text-dark);
+    background-color: var(--background-dark); 
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+/* Séparation des sections avec des tons de gris */
+#a-propos, #certifications, #contact {
+    background-color: var(--background-light); 
+}
+#competences, #projets {
+    background-color: var(--background-dark); 
+}
+
+
+/* --- Navigation & Titres (Mise à Jour pour alignement horizontal) --- */
+header {
+    background: var(--background-dark); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+}
+.logo {
+    color: var(--secondary-color);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+.logo i {
+    color: var(--accent-color);
+    margin-right: 8px;
+}
+nav ul {
+    list-style: none;
+    display: flex; /* Aligne les éléments côte à côte */
+    gap: 25px;
+}
+nav ul li a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-time);
+    white-space: nowrap; /* Empêche les éléments de se casser sur plusieurs lignes */
+}
+nav ul li a i {
+    color: var(--primary-color); /* Logo à côté du texte de nav */
+    margin-right: 8px;
+}
+nav ul li a:hover {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 3px;
+}
+
+.section-title {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 50px;
+}
+.section-title i {
+    color: var(--accent-color);
+    margin-right: 15px;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --- Section Hero (Accueil) - Fond Animé !!! (Bleu Nuit/Gris) --- */
+.section-full-height {
+    min-height: 100vh;
+}
+.hero {
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1e1e1e);
+    background-size: 600% 600%; 
+    animation: gradientShift 20s ease infinite; 
+    text-align: center;
+    color: var(--text-light); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0;
+}
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.hero h1 {
+    color: var(--text-light); 
+    font-size: 2.5rem;
+}
+.hero .role {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+.profile-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 0 0 8px rgba(0, 188, 212, 0.15);
+}
+.hero-actions {
+    margin-top: 30px;
+}
+
+/* --- Boutons CTA --- */
+.cta-button {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 0 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition-time);
+}
+.cta-button.primary {
+    background-color: var(--primary-color);
+    color: var(--background-dark); 
+    border: 2px solid var(--primary-color);
+}
+.cta-button.primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+.cta-button.secondary {
+    color: var(--text-dark);
+    border: 2px solid var(--text-dark);
+    background: transparent;
+}
+.cta-button.secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+}
+
+/* --- Section À Propos --- */
+.about .description {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+.about .description p {
+    margin-bottom: 15px;
+}
+
+
+/* --- Cartes (Compétences, Projets, Certifications) --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+.skill-item, .project-card, .cert-item {
+    background: var(--background-alt); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    transition: transform var(--transition-time), box-shadow var(--transition-time);
+}
+.skill-item:hover, .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+.skill-item {
+    padding: 30px;
+}
+.skill-item h3 {
+    color: var(--primary-color);
+}
+.skill-icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+.skills-tags {
+    margin-top: 40px;
+    text-align: center;
+}
+.skills-tags .tag {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--background-dark);
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* --- Section Certifications --- */
+.cert-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+.cert-counter {
+    background: var(--secondary-color);
+    color: var(--text-light);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 151, 167, 0.25);
+    flex-shrink: 0;
+}
+.cert-counter .count-number {
+    font-size: 3rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 5px;
+}
+.cert-list {
+    flex: 2;
+    text-align: left;
+}
+.cert-list.full-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+}
+.cert-item {
+    border-left: 4px solid var(--primary-color);
+    padding: 15px 20px;
+    font-size: 0.95rem;
+}
+.cert-item i {
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+
+/* --- Section Projets (Styles Spécifiques) --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+.project-card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+.project-card h3 {
+    padding: 0 20px;
+    color: var(--primary-color);
+}
+.project-tags {
+    padding: 0 20px 10px;
+    color: var(--accent-color);
+    font-size: 0.9rem;
+}
+.project-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-top: 1px solid #444; 
+}
+.project-card .view-details {
+    background: var(--secondary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.project-card .view-details:hover {
+    background-color: var(--primary-color);
+}
+
+/* Style de l'icône de lien externe */
+.project-link {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    transition: color 0.3s, transform 0.3s;
+}
+.project-link:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+
+/* --- Section Contact --- */
+.contact-flex {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+.contact-form, .contact-info-block {
+    flex: 1;
+    min-width: 300px;
+    background: var(--background-alt); 
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--box-shadow);
+}
+.contact-info-block i {
+    color: var(--accent-color);
+    margin-right: 15px;
+    width: 20px; 
+}
+.contact-info-block p a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+
+/* --- Footer --- */
+footer {
+    background: var(--background-dark);
+    color: var(--text-dark);
+    border-top: 1px solid #333;
+    padding: 25px;
+    text-align: center;
+}
+
+/* --- Responsive pour la navigation sur petits écrans --- */
+@media (max-width: 900px) {
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    nav .logo {
+        margin-bottom: 15px;
+    }
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero .role {
+        font-size: 1.2rem;
+    }
+}
